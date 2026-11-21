@@ -990,7 +990,22 @@ This is an `R` Markdown document. Markdown is a simple formatting syntax for aut
 When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded `R` code chunks within the document. You can embed an `R` code chunk like this:
 
 ```{r cars}
+library(flextable)
 summary(cars)
+```
+
+Unsure about how to do cross-references with tables.   
+
+```{r my-table}
+knitr::kable(head(mtcars), caption = "Summary of mtcars.")
+```
+
+Unsure about how to do cross-references with tables.  
+
+```{r table-test, tab.cap="Air quality measurements"}
+library(flextable)
+# head(airquality)
+qflextable(head(airquality))
 ```
 
 ## Including Plots

@@ -10,7 +10,6 @@ output:
     extra_dependencies: float
     number_sections: true
     citation_package: natbib
-  word_document: default
 header-includes:
 - \usepackage{fontspec}
 - \usepackage{xeCJK}
@@ -990,9 +989,35 @@ This is an `R` Markdown document. Markdown is a simple formatting syntax for aut
 When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded `R` code chunks within the document. You can embed an `R` code chunk like this:
 
 ```{r cars}
-library(flextable)
 summary(cars)
 ```
+
+Does this work?  
+
+```{r cars-caption, tab.cap="Cars summary table"}
+knitr::kable(summary(cars))
+```
+
+What about this one?  
+
+```{r table-test}
+table(produce_48_data$Second_Eval, produce_48_data$Country,
+      dnn=c("Second_Eval","Country"))
+```
+
+Revision  
+
+```{r table-test-caption}
+table_object = table(produce_48_data$Second_Eval, 
+                     produce_48_data$Country,
+                     dnn=c("Second_Eval","Country"))
+knitr::kable(table_object, caption="Test Table Caption")
+
+```
+
+Cross-referencing tables. Standard `pdf_document` does not support cross-references. To reference table numbers in your text, change your YAML output format to `bookdown::pdf_document2` (bookdown citation needed).     
+
+<https://uoepsy.github.io/scs/rmd-bootcamp/07-refs.html>   
 
 Unsure about how to do cross-references with tables.   
 
@@ -1000,13 +1025,53 @@ Unsure about how to do cross-references with tables.
 knitr::kable(head(mtcars), caption = "Summary of mtcars.")
 ```
 
+Let's try changing the formatting.
+
+```{r test-setup, include=FALSE}
+library(flextable)
+library(knitr)
+
+# Apply global flextable formatting defaults
+set_flextable_defaults(
+  font.size = 10,
+  theme_fun = theme_vanilla,
+  padding = 4,
+  background.color = "#EFEFEF"
+)
+
+# Override default data frame printing to use flextable
+knit_print.data.frame <- function(x, ...) {
+  res <- flextable(x)
+  res <- autofit(res)
+  knit_print(res)
+}
+
+# Register the method so knitr uses it
+registerS3method("knit_print", "data.frame", knit_print.data.frame)
+```
+
+
 Unsure about how to do cross-references with tables.  
 
-```{r table-test, tab.cap="Air quality measurements"}
+```{r table-airquality, tab.cap="Air quality measurements"}
 library(flextable)
 # head(airquality)
 qflextable(head(airquality))
 ```
+
+## Data frame printing
+
+You can enhance the default display of data frames via the `df_print` option. Valid values are presented in the table below.  
+
+<https://pkg.yihui.org/rmarkdown-book/pdf-document>   
+
+Table: The possible values of the `df_print` option for the `pdf_document` format.
+
+| Option  | Description  |
+|------------|-------------------------------------------|
+| default  | Call the `print.data.frame` generic method |
+| kable  | Use the `knitr::kable()` function |
+| tibble  | Use the `tibble::print.tbl_df()` function |
 
 ## Including Plots
 

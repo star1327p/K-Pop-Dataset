@@ -61,6 +61,16 @@ This manuscript is written solely by the author, not by ChatGPT or any other gen
 Need to write a Makefile and the compilation instructions.   
 Don't just use the RStudio IDE!    
 
+This document is created using the RStudio IDE, but it supports both GUI (graphical user interface) and CLI (command-line interface).   
+
+To compile this .Rmd into pdf, you may run the following command in the terminal:  
+
+`Rscript -e "rmarkdown::render('UNFINISHED_K_Pop_Data_Analysis.Rmd', output_format = 'pdf_document')"`  
+
+Note that RStudio also provides a terminal within (Tools -> Terminal -> New Terminal), so the Windows PowerShell is not absolutely necessary.  
+
+## Intro to K-Pop Music
+
 \textcolor{red}{Briefly describe what the K-pop music is, such as songs and elements}  
 
 K-pop music (Korean popular music) is a genre of entertainment originated from South Korea \cite{lie2015k-pop}, and K-pop emphasizes on both dancing and singing components \cite{leung2012catching}.  

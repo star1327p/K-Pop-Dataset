@@ -602,7 +602,6 @@ Plan: Use the `ggplot` graph of dance vs physical, and enlarge the picture.
 Figure \ref{fig:idol-conditional-drafts}:   
 - Add separation lines for dance = 5.0 and physical = 3.0.   
 - Add the correlation coefficients to each quadrant.   
-- Increase the font of labels and axis ticks. They are too small compared with the figure size.   
 
 ```{r idol-conditional-drafts, fig.cap="Conditional scatter plot"}
 # UNFINISHED HERE
@@ -658,6 +657,48 @@ physical_lower = idol_school[which(idol_school$Physical < 3),]
 # Standard deviation
 # sd(physical_upper$Dance) # 2.000308
 # sd(physical_lower$Dance) # 1.891095
+```
+
+What about the four quadrants in Figure \ref{fig:idol-conditional-drafts}?   
+
+Only the 3rd quadrant (dance < 5 and physical < 3) has a positive correlation coefficient of 0.408.
+
+Among the 40 contestants in *Idol School*, 29 of them (72.5%) either have above-median dance and above-median physical scores, or have both scores below the median.  
+
+This shows why the dance and physical scores has a positive correlation.
+
+Only four contestants (2nd quadrant) have a low dance score, but a high physical score.    
+
+It's slightly more common for contestants to have a high dance score, but a low physical score. Their dance scores might have come from aesthetic expression and/or techniques, not from pure physical strength.  
+
+```{r idol-four-quadrants-drafts}
+# UNFINISHED HERE
+
+dance_upper_inds = which(idol_school$Dance >= 5)
+dance_lower_inds = which(idol_school$Dance < 5)
+
+physical_upper_inds = which(idol_school$Physical >= 3)
+physical_lower_inds = which(idol_school$Physical < 3)
+
+quad_1st = intersect(dance_upper_inds, physical_upper_inds)
+quad_2nd = intersect(dance_lower_inds, physical_upper_inds)
+quad_3rd = intersect(dance_lower_inds, physical_lower_inds)
+quad_4th = intersect(dance_upper_inds, physical_lower_inds)
+
+# length(quad_1st) # 18
+# length(quad_2nd) # 4
+# length(quad_3rd) # 11
+# length(quad_4th) # 7
+
+dance_up_physical_up = idol_school[quad_1st,]
+dance_low_physical_up = idol_school[quad_2nd,]
+dance_low_physical_low = idol_school[quad_3rd,]
+dance_up_physical_low = idol_school[quad_4th,]
+
+# cor(dance_up_physical_up$Dance, dance_up_physical_up$Physical) # -0.115045
+# cor(dance_low_physical_up$Dance, dance_low_physical_up$Physical) # -0.08364852
+# cor(dance_low_physical_low$Dance, dance_low_physical_low$Physical) # 0.4081548
+# cor(dance_up_physical_low$Dance, dance_up_physical_low$Physical) # -0.5036363
 ```
 
 ## *Idol School*: Additional Resources
